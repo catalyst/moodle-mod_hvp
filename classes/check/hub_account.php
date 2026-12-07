@@ -70,6 +70,10 @@ class hub_account extends check {
         }
 
         if (empty($info) || empty($info->name)) {
+            $interface = \mod_hvp\framework::instance('interface');
+            if ($interface->getOption('hub_secret', null)) {
+                return new result(result::ERROR, get_string('contenthub:checkerror', 'hvp'));
+            }
             return new result(result::INFO, get_string('contenthub:checknotregistered', 'hvp'));
         }
 
